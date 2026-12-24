@@ -1167,7 +1167,6 @@ loadHighScores();
     glutPassiveMotionFunc(MouseMoved);      // mouse movement (no button held)
     glutMotionFunc(MousePressedAndMoved);   // mouse movement (button held down)
     glutTimerFunc(100, Timer, 0);           // start the timer (fires every 100 ms)
-
     // Hand control to the library – it will call our functions as needed.
     // This line never returns.
     glutMainLoop();
