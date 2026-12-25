@@ -1,19 +1,15 @@
-// Team Members: 1)Ujala Wazir Ayesha Kanwal
-// Student ID: 260201046
+// Team Members: 1)Ujala Wazir_260201046 2)Ayesha Kanwal_260201008
 // Section: A
 // ============================================================
 //  game.cpp  –  Rush Hour Game
 //  Department of Computing
-//
 //  HOW TO BUILD AND RUN:
 //    1. bash install-libraries.sh   (only needed once)
 //    2. make
 //    3. ./game
-//
 //  This is the main file you will edit to build your game.
 //  Read the comments carefully – every section is explained.
 // ============================================================
-
 #include "util.h"    // drawing helpers (DrawCircle, DrawSquare, etc.)
 #include <iostream>  // for cout / cin
 #include <string>    // for string
@@ -26,12 +22,10 @@ using namespace std;
 //  Variables declared here are accessible from every function.
 //  Think of them as the "memory" of your game.
 // ============================================================
-
 // Position of the player's car (x = horizontal, y = vertical).
 // (0, 0) is the bottom-left corner of the window.
 int carX = 21;
 int carY = 819;
-
 // The player's score (increases as the game progresses).
 int score = 0;
 //taxi direction
@@ -94,11 +88,9 @@ void setTrafficColor(int i);
 bool movingLeft = true;
 // ============================================================
 //  SetCanvasSize
-//
 //  Sets up the coordinate system for the game window.
 //  After this call, positions go from (0,0) at the
 //  bottom-left to (width-1, height-1) at the top-right.
-//
 //  You do NOT need to change this function.
 // ============================================================
 void SetCanvasSize(int width, int height) {
@@ -145,10 +137,9 @@ void moveDemoCar() {
         }
     }
 }
-const int SIZE = 20;   // بورڈ 20 قطاریں اور 20 کالم
-const int CELL = 42;   // ہر خانہ 40 pixel کا
-int** board;           // بورڈ: ہر خانے میں 0 (سڑک) یا 1 (عمارت)
-
+const int SIZE = 20;
+const int CELL = 42;   
+int** board;          
 // fills a rectangle of the board with buildings (1)
 void addBlock(int r1, int c1, int r2, int c2) {
     for (int r = r1; r <= r2; r++) {
@@ -187,54 +178,37 @@ void createBoard() {
     addBlock(15, 8, 17, 8);
     addBlock(16, 16, 16, 17);
 }
-
 void drawBoard() {
-
     // White background of board
     glColor3f(1.0, 1.0, 1.0);
-
     glBegin(GL_QUADS);
     glVertex2i(0, 0);
     glVertex2i(SIZE * CELL, 0);
     glVertex2i(SIZE * CELL, SIZE * CELL);
     glVertex2i(0, SIZE * CELL);
     glEnd();
-
     // Draw only vertical lines
     glColor3f(0.65, 0.65, 0.65);
     glLineWidth(1.0);
-
     glBegin(GL_LINES);
-
     for (int c = 0; c <= SIZE; c++) {
-
         int x = c * CELL;
-
         glVertex2i(x, 0);
         glVertex2i(x, SIZE * CELL);
     }
-
     glEnd();
-
     // Draw black building blocks
     glColor3f(0.05, 0.05, 0.05);
-
     for (int r = 0; r < SIZE; r++) {
-
         for (int c = 0; c < SIZE; c++) {
-
             if (board[r][c] == 1) {
-
                 int x = c * CELL;
                 int y = (SIZE - 1 - r) * CELL;
-
                 glBegin(GL_QUADS);
-
                 glVertex2i(x, y);
                 glVertex2i(x + CELL, y);
                 glVertex2i(x + CELL, y + CELL);
                 glVertex2i(x, y + CELL);
-
                 glEnd();
             }
         }
@@ -253,7 +227,6 @@ bool isRoad(int x, int y) {
         col < 0 || col >= SIZE) {
         return false;
     }
-
     if (board[row][col] == 1) {
         return false;
     }
@@ -284,7 +257,6 @@ void createTrafficCars() {
         while (!placed) {
             int col = rand() % SIZE;
             int row = rand() % SIZE;
-
             int x = col * CELL + CELL / 2;
             int y = (SIZE - 1 - row) * CELL + CELL / 2;
             if (isRoad(x, y) &&
@@ -411,7 +383,6 @@ int dx = 0;
 //  GAME LOGIC (menu, obstacles, passengers, scoring, timer,
 //  leaderboard file). Everything below uses simple arrays,
 //  pointers, dynamic memory and file handling.
-
 // Allocate all dynamic arrays once, when the program starts
 void allocateArrays() {
     obstacleX = new int[MAX_OBSTACLES];
@@ -818,7 +789,6 @@ void drawObstacles() {
         }
     }
 }
-
 void drawPassengers() {
     for (int i = 0; i < MAX_PASSENGERS; i++) {
         if (passengerState[i] != 1) continue;       // only waiting passengers
@@ -839,7 +809,6 @@ void drawDestination() {
                    CELL - 4, cGreen);
     }
 }
-
 void drawMenu() {
     DrawRectangle(0, 0, 1020, 840, cNavy);
     DrawString(430, 650, "RUSH HOUR", cGold);
@@ -848,7 +817,6 @@ void drawMenu() {
     DrawString(380, 460, "3.  Exit", cWhite);
     DrawString(380, 380, "Press the number of your choice", cGrey);
 }
-
 void drawLeaderboard() {
     DrawRectangle(0, 0, 1020, 840, cNavy);
     DrawString(400, 700, "TOP 5 SCORES", cGold);
@@ -864,7 +832,6 @@ void drawLeaderboard() {
     }
     DrawString(380, 300, "Press B to go back", cGrey);
 }
-
 void drawTaxiChoice() {
     DrawRectangle(0, 0, 1020, 840, cNavy);
     DrawString(380, 650, "CHOOSE YOUR TAXI", cGold);
@@ -872,7 +839,6 @@ void drawTaxiChoice() {
     DrawString(380, 520, "Y.  Yellow taxi (faster, obstacle hit -4)", cWhite);
     DrawString(380, 470, "A.  Choose randomly", cWhite);
 }
-
 void drawNameEntry() {
     DrawRectangle(0, 0, 1020, 840, cNavy);
     DrawString(380, 650, "ENTER YOUR NAME", cGold);
@@ -886,9 +852,7 @@ void drawPanel() {
     DrawString(850, 760, playerName, cWhite);
     if (taxiType == 0) DrawString(850, 730, "Red taxi", cWhite);
     else               DrawString(850, 730, "Yellow taxi", cWhite);
-
     DrawString(850, 670, "Score: " + Num2Str(score), cWhite);
-
     int secondsLeft = (GAME_TICKS - gameTicks) / 10;
     if (secondsLeft < 0) secondsLeft = 0;
     int minutes = secondsLeft / 60;
@@ -901,14 +865,11 @@ void drawPanel() {
     DrawString(850, 550, "Cars: " + Num2Str(trafficCount), cWhite);
     DrawString(850, 510, "Waiting: " + Num2Str(waitingCount()), cWhite);
     if (carrying >= 0) DrawString(850, 470, "On board", cGreen);
-
     if (messageTicks > 0) DrawString(850, 400, message, cGold);
-
     DrawString(850, 120, "Arrows: move", cGrey);
     DrawString(850, 90, "Space: pick/drop", cGrey);
     DrawString(850, 60, "Esc: quit", cGrey);
 }
-
 void drawGameOver() {
     DrawRectangle(190, 300, 460, 240, cPanel);
     if (won) DrawString(330, 490, "YOU WIN!", cGreen);
@@ -917,15 +878,11 @@ void drawGameOver() {
     DrawString(280, 400, "Final score: " + Num2Str(score), cWhite);
     DrawString(280, 350, "Press M for the menu", cGrey);
 }
-
-
 void GameDisplay() {
-
     // --- Set background color (Red, Green, Blue, Alpha) ---
     // All values are between 0.0 (dark) and 1.0 (bright).
     glClearColor(0.75, 0.75, 0.75, 1.0);
     glClear(GL_COLOR_BUFFER_BIT);
-
     // Which screen are we on?
     if (gameState == 0)      drawMenu();
     else if (gameState == 1) drawLeaderboard();
@@ -950,13 +907,10 @@ void GameDisplay() {
     // Show everything on screen (do not remove this line)
     glutSwapBuffers();
 }
-
 // ============================================================
 //  NonPrintableKeys
-//
 //  Called automatically when an arrow key (or similar
 //  non-letter key) is pressed.
-//
 //  key  -> which key was pressed (e.g. GLUT_KEY_LEFT)
 //  x, y -> mouse position when the key was pressed (pixels)
 // ============================================================
@@ -1099,14 +1053,10 @@ void MouseMoved(int x, int y) {
     // cout << "Mouse at (" << x << ", " << y << ")" << endl;
     glutPostRedisplay();
 }
-
-
 // ============================================================
 //  MousePressedAndMoved
-//
 //  Called automatically when the mouse moves inside the window
 //  WITH a button held down (i.e. click-and-drag).
-//
 //  x, y -> current mouse position in window pixels
 // ============================================================
 void MousePressedAndMoved(int x, int y) {
@@ -1114,36 +1064,26 @@ void MousePressedAndMoved(int x, int y) {
     // cout << "Dragging at (" << x << ", " << y << ")" << endl;
     glutPostRedisplay();
 }
-
-
-// ============================================================
 //  MouseClicked
-//
 //  Called automatically when a mouse button is pressed or
 //  released inside the game window.
-//
 //  button -> which button: GLUT_LEFT_BUTTON or GLUT_RIGHT_BUTTON
 //  state  -> GLUT_DOWN (pressed) or GLUT_UP (released)
 //  x, y   -> mouse position when the click happened (pixels)
-// ============================================================
 void MouseClicked(int button, int state, int x, int y) {
-
     if (button == GLUT_LEFT_BUTTON && state == GLUT_DOWN) {
         cout << "Left click at (" << x << ", " << y << ")" << endl;
     }
     else if (button == GLUT_RIGHT_BUTTON && state == GLUT_DOWN) {
         cout << "Right click at (" << x << ", " << y << ")" << endl;
     }
-
     glutPostRedisplay();
 }
-// ============================================================
 //  main
 //  This is where the program starts.
 //  It sets up the window and registers all the callback
 //  functions above so the library knows which function to call
 //  for drawing, key presses, mouse events, and the timer.
-//
 //  You generally do NOT need to change this function.
 // ============================================================
 int main(int argc, char* argv[]) {
